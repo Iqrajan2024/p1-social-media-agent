@@ -2,6 +2,8 @@
 
 An AI-powered social media content creation workflow built using n8n for the Computing Students Society (CSS), University of Peshawar.The workflow helps to create social media content for LinkedIn, X (Twitter), and Instagram. It generates platform-specific posts, creates a matching image, and asks a human to approve the content before adding it to the content calendar.
 
+DEMO VIDEO LINK: https://www.loom.com/share/8d38f277ee33467a9e2ea05db7c4dcc4
+
 ---
 
 ## 1. Project Overview
