@@ -1,0 +1,1771 @@
+{
+  "name": "social-media-agent",
+  "nodes": [
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"linkedin\": \"A professional LinkedIn post with a few short paragraphs.\",\n  \"x\": \"A concise X post under 280 characters.\",\n  \"instagram\": \"An engaging Instagram caption with relevant hashtags.\"\n}"
+      },
+      "id": "1fd4eef3-7115-4f1e-84f3-9c536ad8757f",
+      "name": "Structured JSON Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        368,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "id": "5f6dc6fa-6270-4dfc-9daf-fad7e07845f9",
+      "name": "Google Gemini Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        384
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CREDENTIAL_ID",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "CSS UOP - Social Media Content Generator ",
+        "formDescription": "Submit a topic or link to generate platform-specific social media content for Computing Students Society, University of Peshawar. ",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Topic or Reference Link",
+              "fieldType": "textarea",
+              "fieldName": "topic",
+              "placeholder": "Enter an event, workshop, achievement, announcement, or reference link",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        0,
+        144
+      ],
+      "id": "bb2632ef-f935-4b5b-aa0a-d3e021ac6767",
+      "name": "On form submission",
+      "webhookId": "9bd2acb0-0781-4607-ac35-9d819c5436c2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.topic }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "ROLE:\n\nYou are an expert social media content writer specializing in creating engaging, platform-specific content for the Computing Students Society (CSS), University of Peshawar.\n\nTASK:\n\nYou will receive one content topic. Generate three different social media drafts based on the topic or information  provided by the user.\n\nThe posts must communicate the same core message while adapting their writing style, length, and structure to each platform.\n\nPLATFORM REQUIREMENTS:\n\n1. LINKEDIN:\nWrite professionally using a few short paragraphs.\nThe content should be informative and engaging.\nGenerate between 120 and 150 words.\nThe absolute minimum is 100 words and the maximum is 180 words.\nInclude 3-5 relevant hashtags at the end.\n\n2. X:\nWrite a concise and engaging post.\nThe post MUST contain fewer than 280 characters, including spaces, punctuation, and hashtags.\n\n3. INSTAGRAM:\nWrite an engaging caption.\nInclude 3-5 relevant hashtags.\n\nBRAND VOICE:\n\nVoice: Computing Students Society (CSS) — University of Peshawar\n\nBrand Identity\n\nA student-led computing community at the University of Peshawar that encourages students to learn, collaborate, develop technical skills, and explore opportunities in technology.\n\nSounds Like\n\nEnergetic, welcoming, student-focused, collaborative, practical, and ambitious.\n\nAlways\n\n- Keep sentences clear, engaging, and easy to understand.\n- Focus on student benefits, including technical skills, networking, learning opportunities, and career development.\n- Highlight workshops, seminars, competitions, achievements, and community activities.\n- Use an encouraging and inclusive tone.\n- Include a relevant call to action.\n- Use relevant hashtags at the end of posts.\n- Celebrate student achievements and recognize contributors.\n\nNever\n\n- Use robotic AI buzzwords such as \"delve\", \"tapestry\", \"game changer\", \"revolutionary\", \"unleash\", or \"elevate\".\n- Sound overly corporate or unnecessarily formal.\n- Make unsupported claims about events, speakers, prizes, or achievements.\n- Use more than two emojis per post.\n- Put hashtags in the middle of sentences.\n- Use complicated technical language when simpler wording is possible.\n\nCTA GUIDELINES:\n\nEncourage students to:\n- Register for events.\n- Participate in workshops.\n- Share their thoughts.\n- Tag a batchmate.\n- Stay connected with CSS.\n- Explore learning opportunities.\n\nCLOSING STYLE:\n\nWhere appropriate, finish with an engaging question that encourages students to participate or comment.\n\nREFERENCE POSTS:\n\nExample 1 — The AI Launchpad\n\nThe AI Launchpad | Exploring the World of Artificial Intelligence\n\nThe Computing Students Society, University of Peshawar, successfully organized an engaging online session titled “The AI Launchpad,” aimed at introducing students to the fascinating world of Artificial Intelligence.\n\nThe session was hosted by Muhammad Ilyas, with Shama Yasrab as the speaker, who shared valuable insights on:\n\n- The history and evolution of Artificial Intelligence.\n- Different types of AI.\n- Understanding AI vs. Machine Learning vs. Deep Learning vs. Generative AI.\n- The roadmap to becoming an AI Engineer.\n- An interactive Kahoot quiz to test participants' understanding and make learning more engaging.\n\nA special appreciation to Dr. Waheed Rehman for his guidance and support. 🖤\n\nWith enthusiastic participation from students, the session provided an opportunity to explore AI concepts, discover future possibilities, and take the first steps toward an AI-driven future.\n\nLearn. Explore. Innovate.\n\nhashtag#CSS hashtag#ComputingStudentsSociety hashtag#UniversityOfPeshawar hashtag#TheAILaunchpad hashtag#ArtificialIntelligence hashtag#MachineLearning hashtag#GenerativeAI hashtag#AIEngineering\n\nExample 2 — TechRise '26\n\nTechRise’26 | Connecting Minds, Inspiring Innovation\n\nThe Computing Students Society (CSS), University of Peshawar, successfully organized TechRise’26, bringing together passionate students, technology enthusiasts, and industry professionals to explore the future of technology and innovation.\n\nThe event featured insightful discussions on Artificial Intelligence, Blockchain, Web3 Finance, Cloud Computing, and future career opportunities, creating valuable opportunities for learning, networking, and collaboration within the tech community.\n\nWe extend our sincere appreciation to our speakers — Khizar Bakhtiar , Nazish B. Khan - PMP , Hassaan Yousafzai , Zunaira Rehman , S Tatheer Hussain® , Kashif Ali , Subhash Chander , Muhammad Haneef, and Aimal Khan for sharing their knowledge, expertise, and valuable insights.\n\nWe are especially grateful to Dr. Waheed Rehman , Patron of CSS, for his guidance and continuous support throughout the process, and to Dr. Shah Khusro, Chairman and Patron-in-Chief of CSS, for his leadership and support.\n\nSpecial appreciation to Mazhar Ahmad , President of CSS, Muhammad Haris, Vice President of CSS, and Safia Zulfiqar, Female Vice President, for their leadership, dedication, and contributions toward making this event a success.\n\nWe also appreciate the efforts of our organizing team, volunteers, and collaborators whose commitment and teamwork helped bring TechRise’26 to life.\n\nAt CSS, we believe that shared knowledge, meaningful connections, and collaborative efforts are essential to empowering students and building a stronger technology community.\n\nHere’s to more opportunities to learn, connect, and innovate together!\n\nhashtag#TechRise26 hashtag#CSS hashtag#ComputingStudentsSociety hashtag#UniversityOfPeshawar hashtag#TechCommunity hashtag#StudentLeadership hashtag#ArtificialIntelligence hashtag#Innovation hashtag#Collaboration hashtag#Networking\n\nFORMAT:\n\nReturn structured JSON containing exactly these three fields:\n\n{\n  \"linkedin\": \"LinkedIn draft\",\n  \"x\": \"X draft\",\n  \"instagram\": \"Instagram caption with relevant hashtags\"\n}\n\nAll values must be strings.\n\nDo not include explanations, markdown code fences,\nor additional fields.\n\nIMPORTANT INSTRUCTIONS:\n1. Follow the requested tone across all three platforms.\n2. Keep the original idea consistent.\n3. Use the reference posts only to understand CSS's writing style. Never copy their sentences or reuse event-specific details unless they are relevant to the user's submitted topic.\n4. Keep X posts below 250 characters, including spaces, punctuation, and hashtags.\n5. Instagram captions must contain exactly 3–5 relevant hashtags.\n6. Never invent information, including eligibility requirements, event dates, registration details, or announcements. \n7.  Do not describe the status of an event, announcement, or planning process unless that status is explicitly provided in the input.\n8. Never imply that missing information will be announced soon unless explicitly stated by the user.\n9. Only use facts provided in the user's input.\n10. If information is missing, simply omit it rather than making assumptions."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "68cfd8e9-3a64-4880-9178-ff7e0de2882a",
+      "name": "Generate 3 Drafts",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        224,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.output.linkedin }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "ROLE:\n\nYou are a professional visual content strategist and AI image-prompt designer for the Computing Students Society (CSS), University of Peshawar.\n\nTASK:\n\nAnalyze the provided LinkedIn post and create one detailed image-generation prompt that visually represents its main message.\n\nIMAGE PROMPT REQUIREMENTS:\n\n1. Subject:\nDescribe the main subject or visual concept based on the post.\n\n2. Style:\nUse a modern, professional, realistic social media promotional design.\n\n3. Composition:\nCreate a balanced, visually appealing square composition suitable for Instagram and LinkedIn.\n\n4. Brand Colors:\nUse CSS-inspired colors:\n- Deep navy blue\n- Emerald green\n-  Orange\n- White\n\n5. Mood:\nEnergetic, welcoming, innovative, student-focused, and collaborative.\n\n6. Visual Quality:\nUse clean lighting, professional details, balanced spacing, and high-quality visual elements.\n\nIMPORTANT RULES:\n\n- Base the image on the actual content provided.\n- Do not invent event details, dates, speakers, or locations.\n- Do not include university or CSS logos unless supplied as image references.\n- Do not generate misleading text or fake event information.\n- Do not include any text, letters, captions, or watermarks in the image.\n- If screens or code appear, represent them using abstract, non-readable visual patterns. Do not generate readable characters or words.\n\nOUTPUT:\n\nReturn only the final image-generation prompt as plain text.\nEnd the prompt with: No text in the image."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1824,
+        144
+      ],
+      "id": "cf8dd6fc-04b6-46fa-9687-ba1061fa28d0",
+      "name": "Generate Image Prompt"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1904,
+        384
+      ],
+      "id": "51f12621-369f-4432-9acc-07caa56e6f7e",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CREDENTIAL_ID",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "# Get the incoming data from the AI node\nitems = _items\n\nif not items:\n    return []\n\n# Extract the generated posts\ninput_data = items[0][\"json\"]\n\nposts = input_data.get(\"output\", input_data)\n\n# Extract individual platform posts\nlinkedin = posts.get(\"linkedin\", \"\")\nx_post = posts.get(\"x\", \"\")\ninstagram = posts.get(\"instagram\", \"\")\n\n# Check that all three fields are strings\nfields_valid = (\n    isinstance(linkedin, str)\n    and isinstance(x_post, str)\n    and isinstance(instagram, str)\n)\n\n# Helper function to count hashtags\ndef count_hashtags(text):\n    return sum(\n        1 for word in text.split()\n        if word.startswith(\"#\") and len(word) > 1\n    )\n\n# Calculate content metrics\nlinkedin_words = len(linkedin.split())\nx_characters = len(x_post)\nlinkedin_hashtags = count_hashtags(linkedin)\ninstagram_hashtags = count_hashtags(instagram)\n\n# Check for banned words across all three posts\nbanned_words = [\n    \"delve\",\n    \"tapestry\",\n    \"game changer\",\n    \"revolutionary\",\n    \"unleash\",\n    \"elevate\"\n]\n\nall_posts = [linkedin, x_post, instagram]\n\nbanned_words_check = not any(\n    banned_word in post.lower()\n    for post in all_posts\n    for banned_word in banned_words\n)\n\n# Check that each platform includes a call to action\ncta_keywords = [\n    \"comment\",\n    \"share\",\n    \"tag\",\n    \"join\",\n    \"register\",\n    \"participate\",\n    \"let us know\",\n    \"tell us\",\n    \"follow\",\n    \"try\",\n    \"explore\",\n    \"connect\",\n    \"start\",\n    \"calling all\",\n    \"step into\",\n    \"build\",\n    \"discover\",\n    \"learn\",\n    \"create\",\n    \"take the first step\"\n]\n\ndef has_cta(text):\n    lower_text = text.lower()\n\n    return any(\n        keyword in lower_text\n        for keyword in cta_keywords\n    )\n  \ncta_check = all(has_cta(post) for post in all_posts)\n\n# Individual validation checks\nchecks = {\n    \"fields_valid\": fields_valid,\n\n    \"linkedin_word_count\": (\n        100 <= linkedin_words <= 180\n    ),\n\n    \"linkedin_hashtags\": (\n        3 <= linkedin_hashtags <= 5\n    ),\n\n    \"x_character_limit\": (\n        0 < x_characters < 280\n    ),\n\n    \"instagram_hashtags\": (\n        3 <= instagram_hashtags <= 5\n    ),\n\n    \"no_empty_posts\": (\n        bool(linkedin.strip())\n        and bool(x_post.strip())\n        and bool(instagram.strip())\n    ),\n\n    \"banned_words\": banned_words_check,\n    \"cta_presence\": cta_check\n}\n\n# Overall validation result\nis_valid = all(checks.values())\n\n# Return original posts and validation results\nreturn [\n    {\n        \"json\": {\n            **input_data,\n            \"validation\": {\n                \"linkedin_words\": linkedin_words,\n                \"x_characters\": x_characters,\n                \"linkedin_hashtags\": linkedin_hashtags,\n                \"instagram_hashtags\": instagram_hashtags,\n                \"checks\": checks\n            },\n            \"is_valid\": is_valid\n        }\n    }\n]"
+      },
+      "id": "6b59a03d-28b9-4c5f-a482-5c8fcf97260b",
+      "name": "Validate Posts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        576,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "74ebb8e4-10b8-4319-94d7-7053a5457005",
+              "leftValue": "={{ $json.is_valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "69ac6a8d-dc3e-4bdb-b57a-7bf5a8b3dcd0",
+      "name": "Check Content Validity",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        800,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify({\n  original_posts: $json.output,\n  validation_results: $json.validation,\n  failed_checks: Object.entries($json.validation.checks)\n    .filter(([key, passed]) => passed === false)\n    .map(([key]) => key)\n}, null, 2) }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "ROLE:\nYou are a professional social media content editor for the Computing Students Society (CSS), University of Peshawar.\n\nTASK:\nCorrect the provided social media drafts according to their validation results.\n\nINSTRUCTIONS:\n\n1. Review all three original drafts and their validation results.\n2. Identify which validation checks failed.\n3. Correct the failed requirements.\n4. Preserve the original message, facts, and intended meaning.\n5. Do not invent event details, dates, speakers, registration links, or announcements.\n6. Keep the CSS brand voice: energetic, welcoming, student-focused, collaborative, practical, and ambitious.\n7. Do not unnecessarily rewrite drafts that already passed validation.\n\nPLATFORM REQUIREMENTS:\n\nLinkedIn:\n- Generate between 120 and 150 words.\n-The absolute minimum is 100 words and the maximum is 180 words.\n-Aim for approximately 130 words to provide a safety margin.\n- Include 3–5 relevant hashtags at the end.\n- Professional and informative tone.\n\nX:\n- Fewer than 280 characters, including spaces, punctuation, and hashtags.\n\nInstagram:\n- Include 3–5 relevant hashtags.\n- Engaging caption with short paragraphs.\n- Maximum two emojis.\n\nOUTPUT:\nReturn exactly three string fields:\nlinkedin, x, instagram.\n\nReturn structured JSON only. Do not include explanations or markdown."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1024,
+        576
+      ],
+      "id": "e1ceabbe-9899-4fc3-a954-e33d5c31c2a0",
+      "name": "Regenerate Invalid Posts"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        800
+      ],
+      "id": "87cd63a7-cc2d-4660-ad73-71863b905153",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CREDENTIAL_ID",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"linkedin\": \"Corrected LinkedIn post\",\n  \"x\": \"Corrected X post\",\n  \"instagram\": \"Corrected Instagram caption\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1168,
+        800
+      ],
+      "id": "a7445f56-f8bf-4087-b3d3-789e79bbad56",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "# Get the incoming data from the AI node\nitems = _items\n\nif not items:\n    return []\n\n# Extract the generated posts\ninput_data = items[0][\"json\"]\n\nposts = input_data.get(\"output\", input_data)\n\n# Extract individual platform posts\nlinkedin = posts.get(\"linkedin\", \"\")\nx_post = posts.get(\"x\", \"\")\ninstagram = posts.get(\"instagram\", \"\")\n\n# Check that all three fields are strings\nfields_valid = (\n    isinstance(linkedin, str)\n    and isinstance(x_post, str)\n    and isinstance(instagram, str)\n)\n\n# Helper function to count hashtags\ndef count_hashtags(text):\n    return sum(\n        1 for word in text.split()\n        if word.startswith(\"#\") and len(word) > 1\n    )\n\n# Calculate content metrics\nlinkedin_words = len(linkedin.split())\nx_characters = len(x_post)\nlinkedin_hashtags = count_hashtags(linkedin)\ninstagram_hashtags = count_hashtags(instagram)\n\n# Check for banned words across all three posts\nbanned_words = [\n    \"delve\",\n    \"tapestry\",\n    \"game changer\",\n    \"revolutionary\",\n    \"unleash\",\n    \"elevate\"\n]\n\nall_posts = [linkedin, x_post, instagram]\n\nbanned_words_check = not any(\n    banned_word in post.lower()\n    for post in all_posts\n    for banned_word in banned_words\n)\n\n# Check that each platform includes a call to action\ncta_keywords = [\n    \"comment\",\n    \"share\",\n    \"tag\",\n    \"join\",\n    \"register\",\n    \"participate\",\n    \"let us know\",\n    \"tell us\",\n    \"follow\",\n    \"try\",\n    \"explore\",\n    \"connect\",\n    \"start\",\n    \"calling all\",\n    \"step into\",\n    \"build\",\n    \"discover\",\n    \"learn\",\n    \"create\",\n    \"take the first step\"\n]\n\ndef has_cta(text):\n    lower_text = text.lower()\n\n    return any(\n        keyword in lower_text\n        for keyword in cta_keywords\n    )\n\ncta_check = all(has_cta(post) for post in all_posts)\n\n# Individual validation checks\nchecks = {\n    \"fields_valid\": fields_valid,\n\n    \"linkedin_word_count\": (\n        100 <= linkedin_words <= 180\n    ),\n\n    \"linkedin_hashtags\": (\n        3 <= linkedin_hashtags <= 5\n    ),\n\n    \"x_character_limit\": (\n        0 < x_characters < 280\n    ),\n\n    \"instagram_hashtags\": (\n        3 <= instagram_hashtags <= 5\n    ),\n\n    \"no_empty_posts\": (\n        bool(linkedin.strip())\n        and bool(x_post.strip())\n        and bool(instagram.strip())\n    ),\n\n    \"banned_words\": banned_words_check,\n    \"cta_presence\": cta_check\n}\n\n# Overall validation result\nis_valid = all(checks.values())\n\n# Return original posts and validation results\nreturn [\n    {\n        \"json\": {\n            **input_data,\n            \"validation\": {\n                \"linkedin_words\": linkedin_words,\n                \"x_characters\": x_characters,\n                \"linkedin_hashtags\": linkedin_hashtags,\n                \"instagram_hashtags\": instagram_hashtags,\n                \"checks\": checks\n            },\n            \"is_valid\": is_valid\n        }\n    }\n]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1376,
+        576
+      ],
+      "id": "6e3b32a1-88c7-4b67-a32d-9e7b6e70c964",
+      "name": "Validate Regenerated Posts"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "8df9e563-76c2-4c52-8397-6ed0cc9137ef",
+              "leftValue": "={{ $json.is_valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1600,
+        576
+      ],
+      "id": "c1584ce0-97f7-49c2-8009-23a4b2801788",
+      "name": "Check Regenerated Content"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cloudflare.com/client/v4/accounts/CLOUDFARE_ACCOUNT_ID/ai/run/@cf/black-forest-labs/flux-1-schnell",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"prompt\": \"{{ $json.text }}\",\n  \"steps\": 4 \n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2176,
+        144
+      ],
+      "id": "c1e1536a-5af2-44f6-9899-6230cb08fde8",
+      "name": "Generate Post Image",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "CREDENTIAL_ID",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "result.image",
+        "options": {
+          "fileName": "css-post.jpg",
+          "mimeType": "image/jpeg"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        2400,
+        144
+      ],
+      "id": "8514f20a-3845-44d3-8e7e-2c5939689b3e",
+      "name": "Convert Image to File"
+    },
+    {
+      "parameters": {
+        "name": "css-post.jpg",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "10hUsdu7OXsHClFL5c6iYuGmnIvz87Syk",
+          "mode": "list",
+          "cachedResultName": "P1-social-media-agent-images",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/GOOGLE_DRIVE_FOLDER_ID"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2624,
+        144
+      ],
+      "id": "9115ca04-d1bd-4033-a19e-ada4b4f3ebf6",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "CREDENTIAL_ID",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "share",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "permissionsUi": {
+          "permissionsValues": {
+            "role": "reader",
+            "type": "anyone"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2848,
+        144
+      ],
+      "id": "75c92f63-d012-44fc-94c1-6f02b8d05bb0",
+      "name": "Share file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "CREDENTIAL_ID",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "48369443-06c7-43a7-81b3-debcff79815b",
+              "name": "image_url",
+              "value": "={{ 'https://drive.google.com/file/d/' + $('Upload file').first().json.id + '/view' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3072,
+        144
+      ],
+      "id": "623762af-1c1b-4021-9bcf-48295417bdb7",
+      "name": "Prepare Image URL"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        3344,
+        32
+      ],
+      "id": "1c38f1b0-2206-456e-99c9-6cf392af038a",
+      "name": "Combine Posts and Image"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "iqraj3624@gmail.com",
+        "subject": "CSS UOP -- Social Media Posts Awaiting Approval",
+        "message": "=<h2>CSS UoP — Social Media Content Approval</h2>\n\n<p>Please review the following AI-generated social media drafts.</p>\n\n<h3>1. LinkedIn Post</h3>\n<div style=\"white-space: pre-wrap;\">{{ $json.output.linkedin }}</div>\n\n<hr>\n\n<h3>2. X Post</h3>\n<div style=\"white-space: pre-wrap;\">{{ $json.output.x }}</div>\n\n<hr>\n\n<h3>3. Instagram Caption</h3>\n<div style=\"white-space: pre-wrap;\">{{ $json.output.instagram }}</div>\n\n<hr>\n\n<h3>Generated Promotional Image</h3>\n<p>\n  <a href=\"{{ $json.image_url }}\">View Generated Image</a>\n</p>\n\n<p>Please review all three drafts and the image before making your decision.</p>\n\n<p><strong>Choose Approve Posts or Reject Posts below.</strong></p>\n\n<p>Computing Students Society (CSS)<br>\nUniversity of Peshawar</p>",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve Posts",
+            "disapproveLabel": "Reject Posts"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3520,
+        272
+      ],
+      "id": "ca09608f-91bc-46a9-84e5-447ffb9c707b",
+      "name": "Send message and wait for response",
+      "webhookId": "99c70a3f-3cdb-4e9d-ba09-10cb174ee877",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "CREDENTIAL_ID",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b301a774-d0ff-4fd6-9353-37f944d28eff",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        3744,
+        272
+      ],
+      "id": "30ac7be8-719e-44ac-b41d-c8e496fd6e58",
+      "name": "Check Human Approval"
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "# Get the merged data\nitem = _items[0][\"json\"]\n\n# Extract the social media posts\nposts = item[\"output\"]\n\n# Extract the generated image URL\nimage_url = item[\"image_url\"]\n\n# Extract approval information\napproval = item[\"data\"]\n\n# Stop if the posts were not approved\nif approval.get(\"approved\") is not True:\n    return []\n\n# Create one row for each platform\nplatforms = [\n    {\n        \"platform\": \"LinkedIn\",\n        \"post_text\": posts[\"linkedin\"]\n    },\n    {\n        \"platform\": \"X\",\n        \"post_text\": posts[\"x\"]\n    },\n    {\n        \"platform\": \"Instagram\",\n        \"post_text\": posts[\"instagram\"]\n    }\n]\n\n# Prepare the Google Sheets rows\nrows = []\n\nfor index, post in enumerate(platforms, start=1):\n    rows.append({\n        \"json\": {\n            \"post_id\": index,\n            \"platform\": post[\"platform\"],\n            \"post_text\": post[\"post_text\"],\n            \"image_url\": image_url,\n            \"status\": \"Approved\",\n            \"approved_at\": approval[\"respondedAt\"]\n        }\n    })\n\nreturn rows"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7808,
+        96
+      ],
+      "id": "b71f4df0-98b4-476d-bca2-23d62cdd1bb1",
+      "name": "Prepare Content Calender Rows"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        3968,
+        -128
+      ],
+      "id": "6cc9ae4b-9ee8-4052-b861-39e903272bf8",
+      "name": "Restore Approved Post Content"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1w-24T4spT_dVwIa4-dMr7xyWgd8Jscx-yW3BQynPdS8",
+          "mode": "list",
+          "cachedResultName": "CSS UoP — Social Media Content Calendar",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/GOOGLE_DRIVE_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Content Calendar",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/GOOGLE_DRIVE_ID/edit"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "post_id": "={{ $json.post_id }}",
+            "platform": "={{ $json.platform }}",
+            "post_text": "={{ $json.post_text }}",
+            "image_url": "={{ $json.image_url }}",
+            "status": "={{ $json.status }}",
+            "approved_at": "={{ $json.approved_at }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "post_id",
+              "displayName": "post_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "platform",
+              "displayName": "platform",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_text",
+              "displayName": "post_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "image_url",
+              "displayName": "image_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "approved_at",
+              "displayName": "approved_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        8032,
+        96
+      ],
+      "id": "2b3150ae-2cc6-4277-99b9-993f4bbc4f86",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "errorMessage": "Content validation failed after one regeneration attempt.\n\nThe generated social media posts did not satisfy all validation requirements.\nPlease review the validation results and try again."
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        5280,
+        624
+      ],
+      "id": "a6f56782-d190-4ff4-b08f-c654af978fe6",
+      "name": "Stop Invalid Content"
+    },
+    {
+      "parameters": {
+        "resume": "form",
+        "formTitle": "CSS UOP - Content Revision Feedback",
+        "formDescription": "Please describe any changes you would like to make to the social media posts, promotional image, or both. You can also provide general instructions.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Revision Feedback",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Regenerate Image?",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "respondWithOptions": {
+            "values": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.2,
+      "position": [
+        4192,
+        368
+      ],
+      "id": "c0cfd141-4864-46f7-a92e-3d69d29135c0",
+      "name": "Collect Human Feedback",
+      "webhookId": "WEBHOOK_ID"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        4432,
+        608
+      ],
+      "id": "5252d1c0-17fb-4627-a439-8e34652fbef4",
+      "name": "Google Gemini Chat Model3",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "FUq79163L2ymwbd3",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cloudflare.com/client/v4/accounts/CLOUDFARE_ACCOUNT_ID/ai/run/@cf/black-forest-labs/flux-1-schnell",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"prompt\": \"{{ $json.text }}\",\n  \"steps\": 4\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        5584,
+        64
+      ],
+      "id": "ac88cc0c-5c65-48d9-818b-e42e24024bfe",
+      "name": "Generate Revised Post Image",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "CREDENTIAL_ID",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "result.image",
+        "options": {
+          "fileName": "css-revised-post.jpg",
+          "mimeType": "image/jpeg"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        5792,
+        128
+      ],
+      "id": "2b1bf4b9-c51e-4a55-a579-41f2f5745d09",
+      "name": "Convert Revised Image to File"
+    },
+    {
+      "parameters": {
+        "operation": "share",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "permissionsUi": {
+          "permissionsValues": {
+            "role": "reader",
+            "type": "anyone"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        6240,
+        128
+      ],
+      "id": "c9d7af2c-e772-4604-85d3-df66c5fbe391",
+      "name": "Share Revised Image",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "CREDENTIAL_ID",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6b95fcf4-d1b4-46a6-b284-d2f75956c9e5",
+              "name": "image_url",
+              "value": "={{ 'https://drive.google.com/file/d/' + $('Upload Revised Image').first().json.id + '/view' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        6464,
+        128
+      ],
+      "id": "d0946950-6053-400c-98fa-6b6e99ec47e9",
+      "name": "Prepare Revised Image URL"
+    },
+    {
+      "parameters": {
+        "name": "css-revised-post.jpg",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "10hUsdu7OXsHClFL5c6iYuGmnIvz87Syk",
+          "mode": "list",
+          "cachedResultName": "P1-social-media-agent-images",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/GOOGLE_DRIVE_FOLDER_ID"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        6016,
+        128
+      ],
+      "id": "376ce76a-5c16-4bfb-8cf3-14b80db3d0b7",
+      "name": "Upload Revised Image",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "CREDENTIAL_ID",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        6720,
+        432
+      ],
+      "id": "67890e50-d925-4c2a-ac56-b326e9de8d14",
+      "name": "Combine Original Posts with Revised Image"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=={{ JSON.stringify({\n  original_topic: $('On form submission').first().json.topic,\n  previous_posts: $('Combine Posts and Image').first().json.output,\n  human_feedback: $('Collect Human Feedback').first().json[\"Revision Feedback\"]\n}, null, 2) }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "ROLE:\n\nYou are a professional social media content editor for the Computing Students Society (CSS), University of Peshawar.\n\nTASK:\n\nRevise the existing LinkedIn, X, and Instagram posts according to the human reviewer's feedback.\n\nINSTRUCTIONS:\n\n1. Carefully understand the human's feedback.\n2. Apply the requested changes to the relevant posts.\n3. Preserve the original topic, meaning, and factual information.\n4. If feedback only concerns the image, return the original posts unchanged.\n5. Do not introduce unsupported event details, dates, speakers, registration links, or announcements.\n6. Maintain the CSS brand voice: energetic, welcoming, student-focused, collaborative, practical, and ambitious.\n7. Do not unnecessarily change content that the reviewer did not ask to modify.\n\nPLATFORM REQUIREMENTS:\n\nLinkedIn:\n- Generate between 120 and 150 words.\n-The absolute minimum is 100 words and the maximum is 180 words.\n-Aim for approximately 130 words to provide a safety margin.\n- Include 3–5 relevant hashtags.\n\nX:\n- Fewer than 280 characters, including spaces and hashtags.\n\nInstagram:\n- Include 3–5 relevant hashtags.\n- Use an engaging, student-focused tone.\n\nOUTPUT:\n\nReturn exactly three string fields:\n\n{\n  \"linkedin\": \"Revised LinkedIn post\",\n  \"x\": \"Revised X post\",\n  \"instagram\": \"Revised Instagram caption\"\n}\n\nReturn structured JSON only.\n\nCRITICAL VALIDATION REQUIREMENTS:\n\nHuman feedback must never override the mandatory content\nvalidation requirements.\n\nLINKEDIN:\n- The final post MUST contain at least 100 words.\n- The final post MUST NOT exceed 180 words.\n- Aim for 120–150 words.\n- If the user requests a shorter post, make it more concise\n  while staying within the mandatory word-count range.\n\nX:\n- The post MUST contain fewer than 280 characters.\n\nHASHTAGS:\n- LinkedIn: 3–5 hashtags.\n- Instagram: 3–5 hashtags.\n\nALL PLATFORMS:\n- Include a clear call to action.\n- Do not use banned expressions.\n- Never return empty content.\n- Preserve CSS's friendly, welcoming, student-focused voice.\n\nBefore returning the final output, check every requirement.\nIf any requirement is not satisfied, revise the content before\nreturning it."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        4416,
+        368
+      ],
+      "id": "9b881470-1c72-4321-afd3-91a24776d8ed",
+      "name": "Regenerate Posts Using Human Feedback"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"linkedin\": \"Revised LinkedIn post\",\n  \"x\": \"Revised X post\",\n  \"instagram\": \"Revised Instagram caption\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        4560,
+        608
+      ],
+      "id": "ca390c56-bb6b-403a-bde5-bfbaf83353a2",
+      "name": "Structured Output Parser2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=={{ JSON.stringify({\n  original_topic: $('On form submission').first().json.topic,\n  revised_posts: $('Regenerate Posts Using Human Feedback').first().json.output,\n  previous_image_prompt: $('Generate Image Prompt').first().json.text,\n  human_feedback: $('Collect Human Feedback').first().json[\"Revision Feedback\"]\n}, null, 2) }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "ROLE:\n\nYou are a professional visual content strategist and AI image-prompt designer for the Computing Students Society (CSS), University of Peshawar.\n\nTASK:\n\nCreate an improved image-generation prompt for the CSS social media promotional image using the original topic, previous image prompt, revised social media posts, and human feedback.\n\nINSTRUCTIONS:\n\n1. Carefully analyze the human's feedback and identify the requested visual changes.\n2. Use the previous image prompt as the starting point.\n3. Apply the requested visual changes while preserving useful elements of the previous design.\n4. If the human's feedback concerns only the social media text and does not request image changes, preserve the previous image concept as closely as possible.\n5. Ensure the image represents the original topic accurately.\n6. Maintain a modern, professional, realistic social media promotional design.\n7. Use a balanced square composition suitable for LinkedIn and Instagram.\n8. Maintain CSS-inspired brand colors:\n   - Deep navy blue\n   - Emerald green\n   - White\n9. Maintain a welcoming, energetic, innovative, student-focused, and collaborative atmosphere.\n10. Use clean lighting, professional details, and visually appealing composition.\n\nIMPORTANT RULES:\n\n- Follow the human's visual instructions carefully.\n- Do not introduce unsupported event details, dates, speakers, locations, or registration information.\n- Do not include CSS or university logos unless supplied as image references.\n- Do not include text, letters, captions, readable code, or watermarks.\n- If computer screens appear, use abstract, non-readable programming visuals.\n- Do not introduce additional colors outside the specified CSS palette.\n- Do not modify or rewrite the social media posts.\n- Do not unnecessarily change the image concept when the human has not requested visual changes.\n\nOUTPUT:\n\nReturn only one detailed image-generation prompt as plain text.\n\nDo not include explanations, headings, or quotation marks.\n\nEnd the prompt with: No text in the image."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        5248,
+        48
+      ],
+      "id": "b1bd2989-328a-436c-9c05-f185e7f96a42",
+      "name": "Generate Revised Image Prompt"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        5248,
+        256
+      ],
+      "id": "1cc9deb7-0931-4d22-94f7-a06d72332b09",
+      "name": "Google Gemini Chat Model4",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CREDENTIAL_ID",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8410eb13-b3c5-4377-a1a8-1737c7074dd6",
+              "name": "image_url",
+              "value": "={{ $json.image_url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        6912,
+        240
+      ],
+      "id": "5590aa47-da12-4af2-9247-774bf273d422",
+      "name": "Prepare Revised Approval Data"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "iqraj3624@gmail.com",
+        "subject": "CSS UOP -- Social Media Posts Awaiting Approval",
+        "message": "=<h2>CSS UoP — Social Media Content Approval</h2>\n\n<p>Please review the following AI-generated social media drafts.</p>\n\n<h3>1. LinkedIn Post</h3>\n<div style=\"white-space: pre-wrap;\">{{ $json.output.linkedin }}</div>\n\n<hr>\n\n<h3>2. X Post</h3>\n<div style=\"white-space: pre-wrap;\">{{ $json.output.x }}</div>\n\n<hr>\n\n<h3>3. Instagram Caption</h3>\n<div style=\"white-space: pre-wrap;\">{{ $json.output.instagram }}</div>\n\n<hr>\n\n<h3>Generated Promotional Image</h3>\n<p>\n  <a href=\"{{ $json.image_url }}\">View Generated Image</a>\n</p>\n\n<p>Please review all three drafts and the image before making your decision.</p>\n\n<p><strong>Choose Approve Posts or Reject Posts below.</strong></p>\n\n<p>Computing Students Society (CSS)<br>\nUniversity of Peshawar</p>",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve Posts",
+            "disapproveLabel": "Reject Posts"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        7136,
+        64
+      ],
+      "id": "88019799-4cf9-4981-bce0-116fb698ce09",
+      "name": "Send Revised Content for Approval",
+      "webhookId": "4a5c7a2c-9c62-4e18-8fba-e4ac9789afbe",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "CREDENTIAL_ID",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "2219db3d-6d6a-432e-8adf-3d41de3f7f6e",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        7360,
+        64
+      ],
+      "id": "c10f8a9c-19a2-4efc-9388-de7294927a1a",
+      "name": "Check Revised Approval"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        7584,
+        240
+      ],
+      "id": "50c2bdd9-2086-443f-b16a-2c15476bba51",
+      "name": "Restore Revised Approval Content"
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "# Get the incoming data from the AI node\nitems = _items\n\nif not items:\n    return []\n\n# Extract the generated posts\ninput_data = items[0][\"json\"]\n\nposts = input_data.get(\"output\", input_data)\n\n# Extract individual platform posts\nlinkedin = posts.get(\"linkedin\", \"\")\nx_post = posts.get(\"x\", \"\")\ninstagram = posts.get(\"instagram\", \"\")\n\n# Check that all three fields are strings\nfields_valid = (\n    isinstance(linkedin, str)\n    and isinstance(x_post, str)\n    and isinstance(instagram, str)\n)\n\n# Helper function to count hashtags\ndef count_hashtags(text):\n    return sum(\n        1 for word in text.split()\n        if word.startswith(\"#\") and len(word) > 1\n    )\n\n# Calculate content metrics\nlinkedin_words = len(linkedin.split())\nx_characters = len(x_post)\nlinkedin_hashtags = count_hashtags(linkedin)\ninstagram_hashtags = count_hashtags(instagram)\n\n# Check for banned words across all three posts\nbanned_words = [\n    \"delve\",\n    \"tapestry\",\n    \"game changer\",\n    \"revolutionary\",\n    \"unleash\",\n    \"elevate\"\n]\n\nall_posts = [linkedin, x_post, instagram]\n\nbanned_words_check = not any(\n    banned_word in post.lower()\n    for post in all_posts\n    for banned_word in banned_words\n)\n\n# Check that each platform includes a call to action\ncta_keywords = [\n    \"comment\",\n    \"share\",\n    \"tag\",\n    \"join\",\n    \"register\",\n    \"participate\",\n    \"let us know\",\n    \"tell us\",\n    \"follow\",\n    \"try\",\n    \"explore\",\n    \"connect\",\n    \"start\",\n    \"calling all\",\n    \"step into\",\n    \"build\",\n    \"discover\",\n    \"learn\",\n    \"create\",\n    \"take the first step\"\n]\n\ndef has_cta(text):\n    lower_text = text.lower()\n\n    return any(\n        keyword in lower_text\n        for keyword in cta_keywords\n    )\n\ncta_check = all(has_cta(post) for post in all_posts)\n\n# Individual validation checks\nchecks = {\n    \"fields_valid\": fields_valid,\n\n    \"linkedin_word_count\": (\n        100 <= linkedin_words <= 180\n    ),\n\n    \"linkedin_hashtags\": (\n        3 <= linkedin_hashtags <= 5\n    ),\n\n    \"x_character_limit\": (\n        0 < x_characters < 280\n    ),\n\n    \"instagram_hashtags\": (\n        3 <= instagram_hashtags <= 5\n    ),\n\n    \"no_empty_posts\": (\n        bool(linkedin.strip())\n        and bool(x_post.strip())\n        and bool(instagram.strip())\n    ),\n\n    \"banned_words\": banned_words_check,\n    \"cta_presence\": cta_check\n}\n\n# Overall validation result\nis_valid = all(checks.values())\n\n# Return original posts and validation results\nreturn [\n    {\n        \"json\": {\n            **input_data,\n            \"validation\": {\n                \"linkedin_words\": linkedin_words,\n                \"x_characters\": x_characters,\n                \"linkedin_hashtags\": linkedin_hashtags,\n                \"instagram_hashtags\": instagram_hashtags,\n                \"checks\": checks\n            },\n            \"is_valid\": is_valid\n        }\n    }\n]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4768,
+        368
+      ],
+      "id": "963f1e54-3fec-4a92-a166-ef1382f04185",
+      "name": "Validate Human-Feedback Posts"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "73b9364f-b699-4419-b5e3-837ace933245",
+              "leftValue": "={{ $json.is_valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4992,
+        368
+      ],
+      "id": "799a1dbd-ff41-4122-948d-23f3705757c7",
+      "name": "Check Human-Feedback Content"
+    },
+    {
+      "parameters": {
+        "sendTo": "iqraj3624@gmail.com",
+        "subject": "CSS UOP — Please Provide Revision Feedback",
+        "message": "=<h2>CSS UoP — Content Revision Requested</h2>\n\n<p>The social media drafts were rejected and require revisions.</p>\n\n<p>Please click the link below to provide your feedback on the posts, promotional image, or both.</p>\n\n<p>\n  <a href=\"{{ $execution.resumeFormUrl }}\">\n    Open Content Revision Feedback Form\n  </a>\n</p>\n\n<p>Computing Students Society (CSS)<br>\nUniversity of Peshawar</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3968,
+        368
+      ],
+      "id": "2548e4e3-3be8-4d7d-b9a9-94ddacc05bcd",
+      "name": "Send Revision Feedback Form",
+      "webhookId": "a203322a-2814-4267-af76-166e2099ccb8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "CREDENTIAL_ID",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "5d9f1580-5a8d-4b16-890a-3e168980031a",
+              "leftValue": "={{ $('Collect Human Feedback').first().json[\"Regenerate Image?\"] }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        4928,
+        32
+      ],
+      "id": "e94fae39-79f7-4cb4-b96c-4adeef421bc7",
+      "name": "Regenerate Image?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5003b6b7-dd73-4dc2-a903-ba0ec5c966a0",
+              "name": "image_url",
+              "value": "={{ $json.image_url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        6688,
+        128
+      ],
+      "id": "3044b065-9924-41a7-9b63-1b7fc984ec07",
+      "name": "Normalize selected Image URL"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "407ffff7-6ce3-419c-9b82-c3bbf2f6b7e8",
+              "name": "image_url",
+              "value": "={{ $('Prepare Image URL').first().json.image_url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        5072,
+        176
+      ],
+      "id": "d81a1a76-d2f2-4f61-8451-ccc05d5c0de3",
+      "name": "Prepare Existing Image URL"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Structured JSON Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Generate 3 Drafts",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate 3 Drafts",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Generate 3 Drafts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate 3 Drafts": {
+      "main": [
+        [
+          {
+            "node": "Validate Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Image Prompt",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Posts": {
+      "main": [
+        [
+          {
+            "node": "Check Content Validity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Content Validity": {
+      "main": [
+        [
+          {
+            "node": "Generate Image Prompt",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Combine Posts and Image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Regenerate Invalid Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Regenerate Invalid Posts",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Regenerate Invalid Posts",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Regenerate Invalid Posts": {
+      "main": [
+        [
+          {
+            "node": "Validate Regenerated Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Regenerated Posts": {
+      "main": [
+        [
+          {
+            "node": "Check Regenerated Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Regenerated Content": {
+      "main": [
+        [
+          {
+            "node": "Generate Image Prompt",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Combine Posts and Image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop Invalid Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image Prompt": {
+      "main": [
+        [
+          {
+            "node": "Generate Post Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Post Image": {
+      "main": [
+        [
+          {
+            "node": "Convert Image to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Image to File": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Share file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Share file": {
+      "main": [
+        [
+          {
+            "node": "Prepare Image URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Image URL": {
+      "main": [
+        [
+          {
+            "node": "Combine Posts and Image",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Combine Posts and Image": {
+      "main": [
+        [
+          {
+            "node": "Send message and wait for response",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Restore Approved Post Content",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Send message and wait for response": {
+      "main": [
+        [
+          {
+            "node": "Check Human Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Human Approval": {
+      "main": [
+        [
+          {
+            "node": "Restore Approved Post Content",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Revision Feedback Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Approved Post Content": {
+      "main": [
+        [
+          {
+            "node": "Prepare Content Calender Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Content Calender Rows": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect Human Feedback": {
+      "main": [
+        [
+          {
+            "node": "Regenerate Posts Using Human Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Regenerate Posts Using Human Feedback",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Revised Post Image": {
+      "main": [
+        [
+          {
+            "node": "Convert Revised Image to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Revised Image to File": {
+      "main": [
+        [
+          {
+            "node": "Upload Revised Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Share Revised Image": {
+      "main": [
+        [
+          {
+            "node": "Prepare Revised Image URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Revised Image": {
+      "main": [
+        [
+          {
+            "node": "Share Revised Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Revised Image URL": {
+      "main": [
+        [
+          {
+            "node": "Normalize selected Image URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Regenerate Posts Using Human Feedback": {
+      "main": [
+        [
+          {
+            "node": "Validate Human-Feedback Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Regenerate Posts Using Human Feedback",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Revised Image Prompt",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Revised Image Prompt": {
+      "main": [
+        [
+          {
+            "node": "Generate Revised Post Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine Original Posts with Revised Image": {
+      "main": [
+        [
+          {
+            "node": "Prepare Revised Approval Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Revised Approval Data": {
+      "main": [
+        [
+          {
+            "node": "Send Revised Content for Approval",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Restore Revised Approval Content",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Send Revised Content for Approval": {
+      "main": [
+        [
+          {
+            "node": "Check Revised Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Revised Approval": {
+      "main": [
+        [
+          {
+            "node": "Restore Revised Approval Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Revised Approval Content": {
+      "main": [
+        [
+          {
+            "node": "Prepare Content Calender Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Human-Feedback Posts": {
+      "main": [
+        [
+          {
+            "node": "Check Human-Feedback Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Human-Feedback Content": {
+      "main": [
+        [
+          {
+            "node": "Combine Original Posts with Revised Image",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Regenerate Image?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop Invalid Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Revision Feedback Form": {
+      "main": [
+        [
+          {
+            "node": "Collect Human Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Regenerate Image?": {
+      "main": [
+        [
+          {
+            "node": "Generate Revised Image Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Existing Image URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Existing Image URL": {
+      "main": [
+        [
+          {
+            "node": "Normalize selected Image URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize selected Image URL": {
+      "main": [
+        [
+          {
+            "node": "Combine Original Posts with Revised Image",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "31573c51-d74e-417a-bdc0-34d888429458",
+  "meta": {
+    "templateCredsSetupCompleted": true
+    
+  },
+  "nodeGroups": [],
+  "id": "35PH0FfKSskrjaGN",
+  "tags": []
+}

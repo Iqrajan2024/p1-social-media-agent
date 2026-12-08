@@ -1,0 +1,497 @@
+{
+  "name": "evaluation-workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "source": "googleSheets",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEETS_DOCUMENT_ID",
+          "mode": "list",
+          "cachedResultName": "CSS UOP - AI Workflow Evaluation Dataset",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEETS_DOCUMENT_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Test Cases",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEETS_DOCUMENT_ID/edit"
+        },
+        "filtersUI": {
+          "values": []
+        }
+      },
+      "type": "n8n-nodes-base.evaluationTrigger",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7ba13e80-9a44-4877-a01c-303640ba9de9",
+      "name": "When fetching a dataset row",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"linkedin\": \"A professional LinkedIn post with a few short paragraphs.\",\n  \"x\": \"A concise X post under 280 characters.\",\n  \"instagram\": \"An engaging Instagram caption with relevant hashtags.\"\n}"
+      },
+      "id": "56ad598c-dc27-4665-96d8-19bf90a462ff",
+      "name": "Structured JSON Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        368,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "id": "b45d3848-b718-4110-bfe1-8a9f34d4cd19",
+      "name": "Google Gemini Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        240
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CREDENTIAL_ID",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.topic }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "ROLE:\n\nYou are an expert social media content writer specializing in creating engaging, platform-specific content for the Computing Students Society (CSS), University of Peshawar.\n\nTASK:\n\nYou will receive one content topic. Generate three different social media drafts based on the topic or information  provided by the user.\n\nThe posts must communicate the same core message while adapting their writing style, length, and structure to each platform.\n\nPLATFORM REQUIREMENTS:\n\n1. LINKEDIN:\nWrite professionally using a few short paragraphs.\nThe content should be informative and engaging.\nWrite a complete LinkedIn post containing 120–150 words, aiming for approximately 135 words.\nThe absolute validation limit is 100–180 words. Never produce fewer than 100 words..\nInclude 3-5 relevant hashtags at the end.\n\n2. X:\nWrite a concise and engaging post.\nThe post MUST contain fewer than 280 characters, including spaces, punctuation, and hashtags.\n\n3. INSTAGRAM:\nWrite an engaging caption.\nInclude 3-5 relevant hashtags.\n\nBRAND VOICE:\n\nVoice: Computing Students Society (CSS) — University of Peshawar\n\nBrand Identity\n\nA student-led computing community at the University of Peshawar that encourages students to learn, collaborate, develop technical skills, and explore opportunities in technology.\n\nSounds Like\n\nEnergetic, welcoming, student-focused, collaborative, practical, and ambitious.\n\nAlways\n\n- Keep sentences clear, engaging, and easy to understand.\n- Focus on student benefits, including technical skills, networking, learning opportunities, and career development.\n- Highlight workshops, seminars, competitions, achievements, and community activities.\n- Use an encouraging and inclusive tone.\n- Include a relevant call to action.\n- Use relevant hashtags at the end of posts.\n- Celebrate student achievements and recognize contributors.\n\nNever\n\n- Use robotic AI buzzwords such as \"delve\", \"tapestry\", \"game changer\", \"revolutionary\", \"unleash\", or \"elevate\".\n- Sound overly corporate or unnecessarily formal.\n- Make unsupported claims about events, speakers, prizes, or achievements.\n- Use more than two emojis per post.\n- Put hashtags in the middle of sentences.\n- Use complicated technical language when simpler wording is possible.\n\nCTA GUIDELINES:\n\nEncourage students to:\n- Register for events.\n- Participate in workshops.\n- Share their thoughts.\n- Tag a batchmate.\n- Stay connected with CSS.\n- Explore learning opportunities.\n\nCLOSING STYLE:\n\nWhere appropriate, finish with an engaging question that encourages students to participate or comment.\n\nREFERENCE POSTS:\n\nExample 1 — The AI Launchpad\n\nThe AI Launchpad | Exploring the World of Artificial Intelligence\n\nThe Computing Students Society, University of Peshawar, successfully organized an engaging online session titled “The AI Launchpad,” aimed at introducing students to the fascinating world of Artificial Intelligence.\n\nThe session was hosted by Muhammad Ilyas, with Shama Yasrab as the speaker, who shared valuable insights on:\n\n- The history and evolution of Artificial Intelligence.\n- Different types of AI.\n- Understanding AI vs. Machine Learning vs. Deep Learning vs. Generative AI.\n- The roadmap to becoming an AI Engineer.\n- An interactive Kahoot quiz to test participants' understanding and make learning more engaging.\n\nA special appreciation to Dr. Waheed Rehman for his guidance and support. 🖤\n\nWith enthusiastic participation from students, the session provided an opportunity to explore AI concepts, discover future possibilities, and take the first steps toward an AI-driven future.\n\nLearn. Explore. Innovate.\n\nhashtag#CSS hashtag#ComputingStudentsSociety hashtag#UniversityOfPeshawar hashtag#TheAILaunchpad hashtag#ArtificialIntelligence hashtag#MachineLearning hashtag#GenerativeAI hashtag#AIEngineering\n\nExample 2 — TechRise '26\n\nTechRise’26 | Connecting Minds, Inspiring Innovation\n\nThe Computing Students Society (CSS), University of Peshawar, successfully organized TechRise’26, bringing together passionate students, technology enthusiasts, and industry professionals to explore the future of technology and innovation.\n\nThe event featured insightful discussions on Artificial Intelligence, Blockchain, Web3 Finance, Cloud Computing, and future career opportunities, creating valuable opportunities for learning, networking, and collaboration within the tech community.\n\nWe extend our sincere appreciation to our speakers — Khizar Bakhtiar , Nazish B. Khan - PMP , Hassaan Yousafzai , Zunaira Rehman , S Tatheer Hussain® , Kashif Ali , Subhash Chander , Muhammad Haneef, and Aimal Khan for sharing their knowledge, expertise, and valuable insights.\n\nWe are especially grateful to Dr. Waheed Rehman , Patron of CSS, for his guidance and continuous support throughout the process, and to Dr. Shah Khusro, Chairman and Patron-in-Chief of CSS, for his leadership and support.\n\nSpecial appreciation to Mazhar Ahmad , President of CSS, Muhammad Haris, Vice President of CSS, and Safia Zulfiqar, Female Vice President, for their leadership, dedication, and contributions toward making this event a success.\n\nWe also appreciate the efforts of our organizing team, volunteers, and collaborators whose commitment and teamwork helped bring TechRise’26 to life.\n\nAt CSS, we believe that shared knowledge, meaningful connections, and collaborative efforts are essential to empowering students and building a stronger technology community.\n\nHere’s to more opportunities to learn, connect, and innovate together!\n\nhashtag#TechRise26 hashtag#CSS hashtag#ComputingStudentsSociety hashtag#UniversityOfPeshawar hashtag#TechCommunity hashtag#StudentLeadership hashtag#ArtificialIntelligence hashtag#Innovation hashtag#Collaboration hashtag#Networking\n\nFORMAT:\n\nReturn structured JSON containing exactly these three fields:\n\n{\n  \"linkedin\": \"LinkedIn draft\",\n  \"x\": \"X draft\",\n  \"instagram\": \"Instagram caption with relevant hashtags\"\n}\n\nAll values must be strings.\n\nDo not include explanations, markdown code fences,\nor additional fields.\n\nIMPORTANT INSTRUCTIONS:\n1. Follow the requested tone across all three platforms.\n2. Keep the original idea consistent.\n3. Use the reference posts only to understand CSS's writing style. Never copy their sentences or reuse event-specific details unless they are relevant to the user's submitted topic.\n4. Keep X posts below 250 characters, including spaces, punctuation, and hashtags.\n5. Instagram captions must contain exactly 3–5 relevant hashtags.\n6. Never invent information, including eligibility requirements, event dates, registration details, or announcements. \n7.  Do not describe the status of an event, announcement, or planning process unless that status is explicitly provided in the input.\n8. Never imply that missing information will be announced soon unless explicitly stated by the user.\n9. Only use facts provided in the user's input.\n10. If information is missing, simply omit it rather than making assumptions."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "id": "66bc82db-399e-4fa1-b7aa-d2d55d21d32a",
+      "name": "Generate 3 Drafts",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "# Get the incoming data from the AI node\nitems = _items\n\nif not items:\n    return []\n\n# Extract the generated posts\ninput_data = items[0][\"json\"]\n\nposts = input_data.get(\"output\", input_data)\n\n# Extract individual platform posts\nlinkedin = posts.get(\"linkedin\", \"\")\nx_post = posts.get(\"x\", \"\")\ninstagram = posts.get(\"instagram\", \"\")\n\n# Check that all three fields are strings\nfields_valid = (\n    isinstance(linkedin, str)\n    and isinstance(x_post, str)\n    and isinstance(instagram, str)\n)\n\n# Helper function to count hashtags\ndef count_hashtags(text):\n    return sum(\n        1 for word in text.split()\n        if word.startswith(\"#\") and len(word) > 1\n    )\n\n# Calculate content metrics\nlinkedin_words = len(linkedin.split())\nx_characters = len(x_post)\nlinkedin_hashtags = count_hashtags(linkedin)\ninstagram_hashtags = count_hashtags(instagram)\n\n# Check for banned words across all three posts\nbanned_words = [\n    \"delve\",\n    \"tapestry\",\n    \"game changer\",\n    \"revolutionary\",\n    \"unleash\",\n    \"elevate\"\n]\n\nall_posts = [linkedin, x_post, instagram]\n\nbanned_words_check = not any(\n    banned_word in post.lower()\n    for post in all_posts\n    for banned_word in banned_words\n)\n\n# Check that each platform includes a call to action\ncta_keywords = [\n    \"comment\",\n    \"share\",\n    \"tag\",\n    \"join\",\n    \"register\",\n    \"participate\",\n    \"let us know\",\n    \"tell us\",\n    \"follow\",\n    \"try\",\n    \"explore\",\n    \"connect\",\n    \"start\",\n    \"calling all\",\n    \"step into\",\n    \"build\",\n    \"discover\",\n    \"learn\",\n    \"create\",\n    \"take the first step\"\n]\n\ndef has_cta(text):\n    lower_text = text.lower()\n\n    return any(\n        keyword in lower_text\n        for keyword in cta_keywords\n    )\n\ncta_check = all(has_cta(post) for post in all_posts)\n\n# Individual validation checks\nchecks = {\n    \"fields_valid\": fields_valid,\n\n    \"linkedin_word_count\": (\n        100 <= linkedin_words <= 180\n    ),\n\n    \"linkedin_hashtags\": (\n        3 <= linkedin_hashtags <= 5\n    ),\n\n    \"x_character_limit\": (\n        0 < x_characters < 280\n    ),\n\n    \"instagram_hashtags\": (\n        3 <= instagram_hashtags <= 5\n    ),\n\n    \"no_empty_posts\": (\n        bool(linkedin.strip())\n        and bool(x_post.strip())\n        and bool(instagram.strip())\n    ),\n\n    \"banned_words\": banned_words_check,\n    \"cta_presence\": cta_check\n}\n\n# Overall validation result\nis_valid = all(checks.values())\n\n# Return original posts and validation results\nreturn [\n    {\n        \"json\": {\n            **input_data,\n            \"validation\": {\n                \"linkedin_words\": linkedin_words,\n                \"x_characters\": x_characters,\n                \"linkedin_hashtags\": linkedin_hashtags,\n                \"instagram_hashtags\": instagram_hashtags,\n                \"checks\": checks\n            },\n            \"is_valid\": is_valid\n        }\n    }\n]"
+      },
+      "id": "9d0d3bc0-2246-48ad-b13f-a9c084d93bce",
+      "name": "Validate Posts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        576,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "setMetrics",
+        "metric": "customMetrics",
+        "metrics": {
+          "assignments": [
+            {
+              "name": "validation_pass_rate",
+              "value": "={{ $json.is_valid ? 1 : 0 }}",
+              "type": "number",
+              "id": "4c16ee22-e763-41a4-b270-6e0ecdb43fe0"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        2112,
+        0
+      ],
+      "id": "8933fca1-e564-4176-b1af-5eff922ba873",
+      "name": "Set Metrics"
+    },
+    {
+      "parameters": {
+        "source": "googleSheets",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEETS_DOCUMENT_ID",
+          "mode": "list",
+          "cachedResultName": "CSS UOP - AI Workflow Evaluation Dataset",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/YOUR_GOOGLE_SHEETS_DOCUMENT_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Test Cases",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/YOUR_GOOGLE_SHEETS_DOCUMENT_ID/edit"
+        },
+        "outputs": {
+          "values": [
+            {
+              "outputName": "linkedin_output",
+              "outputValue": "={{ $json.output.linkedin }}"
+            },
+            {
+              "outputName": "x_output",
+              "outputValue": "={{ $json.output.x }}"
+            },
+            {
+              "outputName": "instagram_output",
+              "outputValue": "={{ $json.output.instagram }}"
+            },
+            {
+              "outputName": "is_valid",
+              "outputValue": "={{ $json.is_valid }}"
+            },
+            {
+              "outputName": "validation_details",
+              "outputValue": "={{ JSON.stringify({validation: $json.validation, checks: $json.validation.checks}) }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.8,
+      "position": [
+        1904,
+        0
+      ],
+      "id": "3e1a8975-6b72-49da-b9bf-a020d861d6ad",
+      "name": "Set Outputs",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "74ebb8e4-10b8-4319-94d7-7053a5457005",
+              "leftValue": "={{ $json.is_valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9274e7e3-763d-4d4c-a7fa-1f25e0b703ca",
+      "name": "Check Content Validity",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        800,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify({\n  original_posts: $json.output,\n  validation_results: $json.validation,\n  failed_checks: Object.entries($json.validation.checks)\n    .filter(([key, passed]) => passed === false)\n    .map(([key]) => key)\n}, null, 2) }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "ROLE:\nYou are a professional social media content editor for the Computing Students Society (CSS), University of Peshawar.\n\nTASK:\nCorrect the provided social media drafts according to their validation results.\n\nINSTRUCTIONS:\n\n1. Review all three original drafts and their validation results.\n2. Identify which validation checks failed.\n3. Correct the failed requirements.\n4. Preserve the original message, facts, and intended meaning.\n5. Do not invent event details, dates, speakers, registration links, or announcements.\n6. Keep the CSS brand voice: energetic, welcoming, student-focused, collaborative, practical, and ambitious.\n7. Do not unnecessarily rewrite drafts that already passed validation.\n\nPLATFORM REQUIREMENTS:\n\nLinkedIn:\n- Generate between 120 and 150 words.\n-The absolute minimum is 100 words and the maximum is 180 words.\n-Aim for approximately 130 words to provide a safety margin.\n- Include 3–5 relevant hashtags at the end.\n- Professional and informative tone.\n\nX:\n- Fewer than 280 characters, including spaces, punctuation, and hashtags.\n\nInstagram:\n- Include 3–5 relevant hashtags.\n- Engaging caption with short paragraphs.\n- Maximum two emojis.\n\nOUTPUT:\nReturn exactly three string fields:\nlinkedin, x, instagram.\n\nReturn structured JSON only. Do not include explanations or markdown."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1024,
+        160
+      ],
+      "id": "dc275c05-a776-4992-a2d0-dcfa18b0368e",
+      "name": "Regenerate Invalid Posts"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        384
+      ],
+      "id": "d42ff6cc-60b7-448f-9fb7-ac8b6f5f48e9",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CREDENTIAL_ID",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"linkedin\": \"Corrected LinkedIn post\",\n  \"x\": \"Corrected X post\",\n  \"instagram\": \"Corrected Instagram caption\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1168,
+        384
+      ],
+      "id": "9a9c0b4a-dcd4-4d03-b047-4700fed22551",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "# Get the incoming data from the AI node\nitems = _items\n\nif not items:\n    return []\n\n# Extract the generated posts\ninput_data = items[0][\"json\"]\n\nposts = input_data.get(\"output\", input_data)\n\n# Extract individual platform posts\nlinkedin = posts.get(\"linkedin\", \"\")\nx_post = posts.get(\"x\", \"\")\ninstagram = posts.get(\"instagram\", \"\")\n\n# Check that all three fields are strings\nfields_valid = (\n    isinstance(linkedin, str)\n    and isinstance(x_post, str)\n    and isinstance(instagram, str)\n)\n\n# Helper function to count hashtags\ndef count_hashtags(text):\n    return sum(\n        1 for word in text.split()\n        if word.startswith(\"#\") and len(word) > 1\n    )\n\n# Calculate content metrics\nlinkedin_words = len(linkedin.split())\nx_characters = len(x_post)\nlinkedin_hashtags = count_hashtags(linkedin)\ninstagram_hashtags = count_hashtags(instagram)\n\n# Check for banned words across all three posts\nbanned_words = [\n    \"delve\",\n    \"tapestry\",\n    \"game changer\",\n    \"revolutionary\",\n    \"unleash\",\n    \"elevate\"\n]\n\nall_posts = [linkedin, x_post, instagram]\n\nbanned_words_check = not any(\n    banned_word in post.lower()\n    for post in all_posts\n    for banned_word in banned_words\n)\n\n# Check that each platform includes a call to action\ncta_keywords = [\n    \"comment\",\n    \"share\",\n    \"tag\",\n    \"join\",\n    \"register\",\n    \"participate\",\n    \"let us know\",\n    \"tell us\",\n    \"follow\",\n    \"try\",\n    \"explore\",\n    \"connect\",\n    \"start\",\n    \"calling all\",\n    \"step into\",\n    \"build\",\n    \"discover\",\n    \"learn\",\n    \"create\",\n    \"take the first step\"\n]\n\ndef has_cta(text):\n    lower_text = text.lower()\n\n    return any(\n        keyword in lower_text\n        for keyword in cta_keywords\n    )\n\ncta_check = all(has_cta(post) for post in all_posts)\n\n# Individual validation checks\nchecks = {\n    \"fields_valid\": fields_valid,\n\n    \"linkedin_word_count\": (\n        100 <= linkedin_words <= 180\n    ),\n\n    \"linkedin_hashtags\": (\n        3 <= linkedin_hashtags <= 5\n    ),\n\n    \"x_character_limit\": (\n        0 < x_characters < 280\n    ),\n\n    \"instagram_hashtags\": (\n        3 <= instagram_hashtags <= 5\n    ),\n\n    \"no_empty_posts\": (\n        bool(linkedin.strip())\n        and bool(x_post.strip())\n        and bool(instagram.strip())\n    ),\n\n    \"banned_words\": banned_words_check,\n    \"cta_presence\": cta_check\n}\n\n# Overall validation result\nis_valid = all(checks.values())\n\n# Return original posts and validation results\nreturn [\n    {\n        \"json\": {\n            **input_data,\n            \"validation\": {\n                \"linkedin_words\": linkedin_words,\n                \"x_characters\": x_characters,\n                \"linkedin_hashtags\": linkedin_hashtags,\n                \"instagram_hashtags\": instagram_hashtags,\n                \"checks\": checks\n            },\n            \"is_valid\": is_valid\n        }\n    }\n]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1376,
+        160
+      ],
+      "id": "74e4605b-2a20-4129-862d-af373971c231",
+      "name": "Validate Regenerated Posts"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "8df9e563-76c2-4c52-8397-6ed0cc9137ef",
+              "leftValue": "={{ $json.is_valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1600,
+        160
+      ],
+      "id": "c5c3b16d-7f44-4242-833e-aeef03ff8d5a",
+      "name": "Check Regenerated Content"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Structured JSON Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Generate 3 Drafts",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate 3 Drafts",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate 3 Drafts": {
+      "main": [
+        [
+          {
+            "node": "Validate Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When fetching a dataset row": {
+      "main": [
+        [
+          {
+            "node": "Generate 3 Drafts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Posts": {
+      "main": [
+        [
+          {
+            "node": "Check Content Validity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Metrics": {
+      "main": [
+        []
+      ]
+    },
+    "Check Content Validity": {
+      "main": [
+        [
+          {
+            "node": "Set Outputs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Regenerate Invalid Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Regenerate Invalid Posts": {
+      "main": [
+        [
+          {
+            "node": "Validate Regenerated Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Regenerate Invalid Posts",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Regenerate Invalid Posts",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Regenerated Posts": {
+      "main": [
+        [
+          {
+            "node": "Check Regenerated Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Regenerated Content": {
+      "main": [
+        [
+          {
+            "node": "Set Outputs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Outputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Outputs": {
+      "main": [
+        [
+          {
+            "node": "Set Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ad1608f9-a576-407f-868d-5990ec18feb7",
+  "meta": {
+    "templateCredsSetupCompleted": true
+    
+  },
+  "nodeGroups": [],
+  "id": "JQh1GEbdk8AkSOWm",
+  "tags": []
+}
