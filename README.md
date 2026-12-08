@@ -154,17 +154,19 @@ The following criteria were considered:
 
 Results:
 
-| Criterion | Passed | Pass Rate |
-|---|---:|---:|
-| Brand voice | 10/10 | 100% |
-| Topic relevance | 10/10 | 100% |
-| Factual grounding | 7/10 | 70% |
-| Overall manual quality | 6/10 | 60% |
+| Check | How | Passed |
+|---|---|---:|
+| Automated validation (platform length rules, hashtags, banned words, empty posts, and CTA) | Python code | 9/10 |
+| Brand voice (CSS tone, personality, and communication style) | Manual review | 10/10 |
+| Topic relevance (content addresses the submitted topic) | Manual review | 10/10 |
+| Factual grounding (no unsupported claims or misleading statements) | Manual review | 7/10 |
+| Overall content quality (relevance, clarity, usefulness, and platform suitability) | Manual review | 6/10 |
+| **Overall quality pass rate** | **Manual evaluation** | **6/10 (60%)** |
 
 
----
 ## 5. Project Files
 
+```text
 AI-Social-Media-Agent/
 │
 ├── workflows/
@@ -175,10 +177,9 @@ AI-Social-Media-Agent/
 │   └── voice.md
 │
 ├── .env.example
-|
 ├── .gitignore
-│
 └── README.md
+```
 
 The workflow JSON files contain the exported n8n workflows.
 
@@ -201,6 +202,8 @@ The following tools were selected to build the workflow:
 | Google Sheets | Stores approved posts in the content calendar. |
 
 n8n was selected because it provides a visual, low-code environment for connecting AI models, forms, APIs, and external services. This made it suitable for building an automated workflow without developing a complete backend application.
+
+
 
 ## 7. How to Set Up and Run the Project
 
@@ -265,3 +268,24 @@ Follow the approval or rejection process to complete the workflow.
 
 ---
 
+## Decisions Taken
+
+1. **Workflow Platform:** n8n was selected to build the automation workflow because it supports visual workflow design, integrations, conditional logic, and human approval steps.
+
+2. **AI Content Generation:** Google Gemini was selected to generate platform-specific LinkedIn, X, and Instagram posts from a single topic while following the CSS brand voice.
+
+3. **Brand Voice:** A manually prepared `voice.md` file was used as the reference for the system prompt. This keeps the generated content aligned with CSS's student-focused identity and communication style.
+
+4. **Content Validation:** Python validation nodes were added to check post length, hashtag counts, banned words, empty content, and calls to action. Invalid drafts are sent for one regeneration attempt.
+
+5. **Image Generation:** Cloudflare Workers AI FLUX.1 Schnell was selected to generate promotional images based on the topic and generated content.
+
+6. **Human Approval:** Gmail was integrated to send drafts and images for human review. Content is not added to the content calendar until it receives approval.
+
+7. **Revision Handling:** If content is rejected, the workflow collects human feedback and regenerates the posts. The reviewer can also choose whether the promotional image should be regenerated or the existing image should be reused.
+
+8. **Content Storage:** Google Sheets was selected as the content calendar to store approved posts and their associated image links.
+
+9. **Security:** API tokens and service credentials are stored using n8n credentials rather than hard-coded into workflow nodes or committed to GitHub.
+
+10. **Evaluation:** A separate evaluation workflow was created to test the agent on 10 topics and measure automated validation and manual content quality.
